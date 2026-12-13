@@ -1,0 +1,31 @@
+---
+import CategoryTabs from '../../components/CategoryTabs.astro';
+import PostList from '../../components/PostList.astro';
+import { CATEGORIES } from '../../consts';
+import Base from '../../layouts/Base.astro';
+import { getPosts, type Post } from '../../utils';
+
+// 글이 아직 없는 카테고리도 페이지는 만들어 둔다.
+export async function getStaticPaths() {
+	const posts = await getPosts();
+	return CATEGORIES.map(({ slug, name }) => ({
+		params: { category: slug },
+		props: { name, posts },
+	}));
+}
+
+interface Props {
+	name: string;
+	posts: Post[];
+}
+
+const { name, posts } = Astro.props;
+const categoryPosts = posts.filter((post) => post.data.category === name);
+---
+
+<Base title={name} description={`${name} 카테고리의 글 목록입니다.`}>
+	<h1 class="page-title">{name}</h1>
+	<p class="page-lead">글 {categoryPosts.length}개</p>
+	<CategoryTabs posts={posts} current={name} />
+	<PostList posts={categoryPosts} />
+</Base>

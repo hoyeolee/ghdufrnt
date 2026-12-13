@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import FormattedDate from '../components/FormattedDate.astro';
-import { type Post, postUrl, tagUrl } from '../utils';
+import { categoryUrl, type Post, postUrl, tagUrl } from '../utils';
 import Base from './Base.astro';
 
 interface Props {
@@ -13,12 +13,19 @@ interface Props {
 }
 
 const { post, newer, older } = Astro.props;
-const { title, description, pubDate, updatedDate, tags, heroImage } = post.data;
+const { title, description, pubDate, updatedDate, category, tags, heroImage } = post.data;
 ---
 
 <Base title={title} description={description} image={heroImage} type="article">
 	<article>
 		<header class="post-header">
+			{
+				category && (
+					<a class="category" href={categoryUrl(category)}>
+						{category}
+					</a>
+				)
+			}
 			<h1>{title}</h1>
 			<div class="meta">
 				<FormattedDate date={pubDate} />
@@ -100,6 +107,12 @@ const { title, description, pubDate, updatedDate, tags, heroImage } = post.data;
 <style>
 	.post-header {
 		margin-bottom: 2.5rem;
+	}
+	.category {
+		display: inline-block;
+		margin-bottom: 0.4rem;
+		font-size: 0.9rem;
+		font-weight: 600;
 	}
 	.post-header h1 {
 		margin-bottom: 0.4em;

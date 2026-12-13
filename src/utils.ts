@@ -1,4 +1,5 @@
 import { type CollectionEntry, getCollection } from 'astro:content';
+import { CATEGORIES } from './consts';
 
 export type Post = CollectionEntry<'blog'>;
 
@@ -20,13 +21,28 @@ export function postUrl(post: Post): string {
 	return url(`/blog/${post.id}/`);
 }
 
+/** 카테고리 이름으로 카테고리 페이지 주소를 만든다. 예: '안드로이드' -> /category/android/ */
+export function categoryUrl(name: string): string {
+	const slug = CATEGORIES.find((category) => category.name === name)?.slug ?? name;
+	return url(`/category/${slug}/`);
+}
+
 export function tagUrl(tag: string): string {
 	return url(`/tags/${encodeURIComponent(tag)}/`);
 }
 
-/** 공개된 글을 최신순으로 가져온다. draft 글은 개발 서버에서만 보인다. */
+/**
+ * 글을 최신순으로 가져온다.
+ * 배포 빌드에는 발행된 글만 들어가고, 개발 서버에서는 drafts/ 폴더의 초안과 draft 글도 함께 보인다.
+ */
 export async function getPosts(): Promise<Post[]> {
 	const posts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
+	if (import.meta.env.DEV) {
+		// 초안은 머리말 형식이 같으므로 발행된 글과 같은 타입으로 다룬다.
+		// (drafts/ 폴더가 없으면 빈 목록이 온다)
+		const drafts = ((await getCollection('drafts' as 'blog')) ?? []) as Post[];
+		posts.push(...drafts);
+	}
 	return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
 

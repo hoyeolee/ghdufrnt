@@ -22,3 +22,9 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Claude Code 프로젝트 안내 (로컬 전용)
+CLAUDE.md
+
+# 초안 글 (검수 전, 로컬 전용)
+drafts/

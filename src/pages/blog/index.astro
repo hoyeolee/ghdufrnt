@@ -1,4 +1,5 @@
 ---
+import CategoryTabs from '../../components/CategoryTabs.astro';
 import PostList from '../../components/PostList.astro';
 import Base from '../../layouts/Base.astro';
 import { getPosts } from '../../utils';
@@ -9,5 +10,6 @@ const posts = await getPosts();
 <Base title="글" description="작성한 모든 글 목록입니다.">
 	<h1 class="page-title">글</h1>
 	<p class="page-lead">전체 {posts.length}개</p>
+	<CategoryTabs posts={posts} />
 	<PostList posts={posts} />
 </Base>

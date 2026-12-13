@@ -18,7 +18,8 @@ tags: ['블로그', '마크다운']
 title: '글 제목'
 description: '목록과 검색 결과에 보이는 한 줄 설명'
 pubDate: 2026-12-13
-tags: ['JavaScript', '회고']
+category: '안드로이드'
+tags: ['Kotlin', 'Compose']
 ---
 
 여기서부터 본문을 씁니다.
@@ -30,9 +31,12 @@ tags: ['JavaScript', '회고']
 | `description` | 예   | 한 줄 설명                                       |
 | `pubDate`     | 예   | 작성일. 최신 글이 목록 위에 옵니다               |
 | `updatedDate` |      | 수정일. 적으면 글 상단에 함께 표시됩니다         |
+| `category`    |      | 카테고리. `안드로이드`, `AI` 중 하나             |
 | `tags`        |      | 태그 목록                                        |
 | `draft`       |      | `true`로 두면 배포된 사이트에는 나오지 않습니다  |
 | `heroImage`   |      | 글 상단 대표 이미지 경로                         |
+
+카테고리는 큰 주제 하나를 고르는 것이고, 태그는 세부 주제를 여러 개 붙이는 것입니다. 카테고리를 새로 만들려면 `src/consts.ts`의 `CATEGORIES`에 한 줄 추가합니다.
 
 ## 코드 블록
 

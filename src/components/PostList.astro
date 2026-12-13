@@ -1,5 +1,5 @@
 ---
-import { type Post, postUrl, tagUrl } from '../utils';
+import { categoryUrl, type Post, postUrl, tagUrl } from '../utils';
 import FormattedDate from './FormattedDate.astro';
 
 interface Props {
@@ -22,6 +22,11 @@ const { posts } = Astro.props;
 					</h2>
 					<p class="description">{post.data.description}</p>
 					<div class="meta">
+						{post.data.category && (
+							<a class="category" href={categoryUrl(post.data.category)}>
+								{post.data.category}
+							</a>
+						)}
 						<FormattedDate date={post.data.pubDate} />
 						{post.data.tags.map((tag) => (
 							<a class="tag" href={tagUrl(tag)}>
@@ -86,6 +91,16 @@ const { posts } = Astro.props;
 	}
 	.meta time {
 		margin-right: 0.25rem;
+	}
+	.category {
+		color: var(--text);
+		font-weight: 600;
+	}
+	.category::after {
+		content: '·';
+		margin-left: 0.5rem;
+		color: var(--text-muted);
+		font-weight: 400;
 	}
 	.empty {
 		color: var(--text-muted);

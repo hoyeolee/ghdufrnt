@@ -9,7 +9,9 @@ const menu = [
 ];
 
 const current = stripBase(Astro.url.pathname);
-const isActive = (href: string) => current === href || current.startsWith(href);
+// 카테고리 페이지도 "글" 메뉴에 속한다.
+const isActive = (href: string) =>
+	current.startsWith(href) || (href === '/blog/' && current.startsWith('/category/'));
 ---
 
 <header>
