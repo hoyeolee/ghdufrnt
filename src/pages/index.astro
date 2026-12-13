@@ -1,0 +1,56 @@
+---
+import PostList from '../components/PostList.astro';
+import { RECENT_POST_COUNT, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import Base from '../layouts/Base.astro';
+import { getPosts, url } from '../utils';
+
+const posts = await getPosts();
+const recent = posts.slice(0, RECENT_POST_COUNT);
+---
+
+<Base title={SITE_TITLE} description={SITE_DESCRIPTION}>
+	<section class="intro">
+		<h1>{SITE_TITLE}</h1>
+		<p>{SITE_DESCRIPTION}</p>
+	</section>
+
+	<section>
+		<div class="section-head">
+			<h2>최근 글</h2>
+			{posts.length > recent.length && <a href={url('/blog/')}>모든 글 보기 →</a>}
+		</div>
+		<PostList posts={recent} />
+	</section>
+</Base>
+
+<style>
+	.intro {
+		margin-bottom: 3.5rem;
+	}
+	.intro h1 {
+		font-size: 2.25rem;
+	}
+	.intro p {
+		margin: 0;
+		color: var(--text-muted);
+		font-size: 1.1rem;
+	}
+	.section-head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-bottom: 1.5rem;
+		padding-bottom: 0.5rem;
+		border-bottom: 1px solid var(--border);
+	}
+	.section-head h2 {
+		margin: 0;
+		font-size: 1rem;
+		color: var(--text-muted);
+		font-weight: 600;
+	}
+	.section-head a {
+		font-size: 0.9rem;
+	}
+</style>

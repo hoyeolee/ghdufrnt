@@ -1,0 +1,35 @@
+---
+import { AUTHOR } from '../consts';
+import { url } from '../utils';
+
+const year = new Date().getFullYear();
+---
+
+<footer>
+	<div class="inner">
+		<span>&copy; {year} {AUTHOR}</span>
+		<a href={url('/rss.xml')}>RSS</a>
+	</div>
+</footer>
+
+<style>
+	footer {
+		border-top: 1px solid var(--border);
+		color: var(--text-muted);
+		font-size: 0.875rem;
+	}
+	.inner {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		max-width: var(--content-width);
+		margin: 0 auto;
+		padding: 1.5rem 1.25rem;
+	}
+	a {
+		color: var(--text-muted);
+	}
+	a:hover {
+		color: var(--text);
+	}
+</style>
